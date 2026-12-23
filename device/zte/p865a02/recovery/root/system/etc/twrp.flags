@@ -1,0 +1,9 @@
+# TWRP-only extra partitions (v1 flag format). Paths are relative to /dev/block/bootdevice/by-name.
+/boot           emmc    /dev/block/bootdevice/by-name/boot          flags=slotselect;display="Boot";backup=1;flashimg=1
+/dtbo           emmc    /dev/block/bootdevice/by-name/dtbo          flags=slotselect;display="DTBO";backup=1;flashimg=1
+/vbmeta         emmc    /dev/block/bootdevice/by-name/vbmeta        flags=slotselect;display="VBMeta";backup=1;flashimg=1
+/persist_img    emmc    /dev/block/bootdevice/by-name/persist       flags=display="Persist";backup=1
+/logdump_img    emmc    /dev/block/bootdevice/by-name/logdump       flags=display="Logdump";backup=1
+/modem          emmc    /dev/block/bootdevice/by-name/modem         flags=slotselect;display="Modem";backup=1
+/bluetooth      emmc    /dev/block/bootdevice/by-name/bluetooth     flags=slotselect;display="Bluetooth";backup=1;subpartitionof=/modem
+/dsp            emmc    /dev/block/bootdevice/by-name/dsp         flags=slotselect;display="DSP";backup=1;subpartitionof=/modem

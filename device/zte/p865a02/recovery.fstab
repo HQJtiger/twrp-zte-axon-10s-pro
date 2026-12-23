@@ -1,0 +1,10 @@
+# Android fstab (v2) for ZTE Axon 10s Pro (P865A02), based on stock /fstab.qcom
+system                                                  /system                ext4    ro,barrier=1,discard                                 wait,slotselect,logical
+product                                                 /product               ext4    ro,barrier=1,discard                                 wait,slotselect,logical
+vendor                                                  /vendor                ext4    ro,barrier=1,discard                                 wait,slotselect,logical
+odm                                                     /odm                   ext4    ro,barrier=1,discard                                 wait,slotselect,logical
+/dev/block/by-name/metadata                             /metadata              ext4    noatime,nosuid,nodev,discard                         wait,check,formattable,wrappedkey
+/dev/block/bootdevice/by-name/userdata                  /data                  f2fs    noatime,nosuid,nodev,discard,reserve_root=32768,resgid=1065,fsync_mode=nobarrier,inlinecrypt  latemount,wait,check,formattable,fileencryption=ice,wrappedkey,keydirectory=/metadata/vold/metadata_encryption,quota,reservedsize=128M,sysfs_path=/sys/devices/platform/soc/1d84000.ufshc,checkpoint=fs
+/dev/block/bootdevice/by-name/persist                   /mnt/vendor/persist    ext4    noatime,nosuid,nodev,barrier=1                       wait,check,formattable
+/dev/block/bootdevice/by-name/misc                      /misc                  emmc    defaults                                             defaults
+/dev/block/bootdevice/by-name/logdump                   /logdump               ext4    noatime,nosuid,nodev,barrier=1,discard                 wait,formattable

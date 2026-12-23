@@ -1,0 +1,20 @@
+diff --git a/cmd/soong_build/main.go b/cmd/soong_build/main.go
+index 044689e..e73e158 100644
+--- a/cmd/soong_build/main.go
++++ b/cmd/soong_build/main.go
+@@ -20,6 +20,7 @@ import (
+ 	"io/ioutil"
+ 	"os"
+ 	"path/filepath"
++	"runtime/debug"
+ 	"strings"
+ 	"time"
+ 
+@@ -250,6 +251,7 @@ func parseAvailableEnv() map[string]string {
+ }
+ 
+ func main() {
++	debug.SetGCPercent(25)
+ 	flag.Parse()
+ 
+ 	shared.ReexecWithDelveMaybe(delveListen, delvePath)

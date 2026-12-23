@@ -1,0 +1,2 @@
+add_lunch_combo twrp_p865a02-eng
+add_lunch_combo twrp_p865a02-userdebug

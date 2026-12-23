@@ -1,0 +1,4 @@
+abbcb2dd99e684eb9db5c8c0a4584e82  device/zte/p865a02/prebuilt/kernel
+e978b0e8886b43de5c81b011179a889d  device/zte/p865a02/prebuilt/dtb.img
+ae2c2ef32e141833590d749c2ecffe85  twrp-p865a02-full.img
+8ddd836e7540658360a85a94355117aaf  twrp-p865a02-adbfix2.img
