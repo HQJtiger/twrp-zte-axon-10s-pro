@@ -1,0 +1,18 @@
+# Proposed patch for TWRP source tree: src/bootable/recovery/etc/init.rc
+# Apply from src/bootable/recovery with: git apply -p1 <this-file>
+# NOTE: This is the known USB enumeration fix reported for kona (not yet in
+# out/twrp-p865a02.img). Applied on top of a prebuilt ramdisk in tools/patch_twrp2.py
+# for adbfix2 (which is booted from recovery_a on this device).
+diff --git a/etc/init.rc b/etc/init.rc
+--- a/etc/init.rc
++++ b/etc/init.rc
+@@ -18,7 +18,8 @@
+ 
+     start ueventd
+ 
+-    setprop sys.usb.configfs 0
++    setprop sys.usb.configfs 1
++    setprop sys.usb.controller a600000.dwc3
+ 
+ on init
+     export PATH /sbin:/system/bin
