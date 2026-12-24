@@ -134,11 +134,7 @@ adb shell reboot
    - kernel `Image`（本次发布镜像用的是与 TWRP 构建相同的 prebuilt kernel，大小 `39,915,532 B`，MD5 `abbcb2dd99e684eb9db5c8c0a4584e82`）。
 2. 执行：
    ```bash
-   python3 tools/pack_recovery_img.py \
-     --stock-recovery recovery_a.img \
-     --kernel prebuilt/kernel \
-     --ramdisk-gz twrp-ramdisk-adbfix5.cpio.gz \
-     --out twrp-p865a02-recovery.img
+   python3 tools/pack_recovery_img.py --stock-recovery recovery_a.img --kernel prebuilt/kernel --ramdisk-gz twrp-ramdisk-adbfix5.cpio.gz --out twrp-p865a02-recovery.img
    ```
    上面这组输入生成的镜像与已发布、真机验证通过的版本**逐字节一致**（MD5 `df5f4a560c70c74397d9b25496beae2e`）。如果不传 `--kernel`，脚本默认使用 `recovery_a.img` 内的原厂 recovery kernel（与发布版所用的 TWRP prebuilt 内核仅有 4 字节二进制差异），其余头字段与 dtb/dtbo 仍与发布版一致。
 
