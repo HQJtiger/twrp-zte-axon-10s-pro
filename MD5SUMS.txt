@@ -1,4 +1,8 @@
-abbcb2dd99e684eb9db5c8c0a4584e82  device/zte/p865a02/prebuilt/kernel
-e978b0e8886b43de5c81b011179a889d  device/zte/p865a02/prebuilt/dtb.img
+df5f4a560c70c74397d9b25496beae2e  twrp-p865a02-recovery.img (67,670,016 B, standalone recovery, real-device verified)
+d5f7bc512d4a86b9270887c5176d49aa  twrp-p865a02-adbfix5.img (65,835,008 B, legacy boot-as-recovery for boot_a)
+d1c98bf0bd84b157a31c709bf17bbcc4  device/zte/p865a02/prebuilt/dtb_recovery.img (1,518,654 B, standalone recovery dtb)
+24860bf22c7bcbefd65817af79b27e52  device/zte/p865a02/prebuilt/recovery_dtbo.img (1,832,076 B, recovery_dtbo / dtbo table)
+abbcb2dd99e684eb9db5c8c0a4584e82  device/zte/p865a02/prebuilt/kernel (boot_a kernel used in published recovery.img)
+937b0087c0c05006a5ca0dcb10b3d09c  stock recovery_a embedded kernel (alternative prebuilt/kernel)
 ae2c2ef32e141833590d749c2ecffe85  twrp-p865a02-full.img
-8ddd836e7540658360a85a94355117aaf  twrp-p865a02-adbfix2.img
+e978b0e8886b43de5c81b011179a889d  device/zte/p865a02/prebuilt/dtb.img (legacy boot-as-recovery dtb)

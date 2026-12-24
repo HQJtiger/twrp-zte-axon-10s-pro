@@ -1,0 +1,29 @@
+diff --git a/bootloader_message/bootloader_message.cpp b/bootloader_message/bootloader_message.cpp
+index b70d54e..f8b11d4 100755
+--- a/bootloader_message/bootloader_message.cpp
++++ b/bootloader_message/bootloader_message.cpp
+@@ -113,6 +113,11 @@ static bool read_misc_partition(void* p, size_t size, const std::string& misc_bl
+ 
+ bool write_misc_partition(const void* p, size_t size, const std::string& misc_blk_device,
+                           size_t offset, std::string* err) {
++  // Match read_misc_partition(): the misc block node / by-name symlink may not be
++  // ready yet during early recovery startup; wait for it instead of failing open() once.
++  if (!wait_for_device(misc_blk_device, err)) {
++    return false;
++  }
+   android::base::unique_fd fd(open(misc_blk_device.c_str(), O_WRONLY));
+   if (fd == -1) {
+     *err = android::base::StringPrintf("failed to open %s: %s", misc_blk_device.c_str(),
+diff --git a/twrp-functions.cpp b/twrp-functions.cpp
+index 1a404c6..30a997d 100644
+--- a/twrp-functions.cpp
++++ b/twrp-functions.cpp
+@@ -622,6 +622,8 @@ int TWFunc::tw_reboot(RebootCommand command)
+ 		case rb_current:
+ 		case rb_system:
+ 			Update_Intent_File("s");
++			// Clear stale boot-recovery BCB before rebooting to normal Android system.
++			Clear_Bootloader_Message();
+ 			sync();
+ 			check_and_run_script("/system/bin/rebootsystem.sh", "reboot system");
+ #ifdef ANDROID_RB_PROPERTY

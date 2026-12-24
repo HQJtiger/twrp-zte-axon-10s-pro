@@ -14,9 +14,9 @@ AB_OTA_PARTITIONS += \
     vendor \
     odm
 
-# No standalone recovery partition; TWRP is packed as boot image (recovery-as-boot)
-BOARD_USES_RECOVERY_AS_BOOT := true
-TARGET_NO_RECOVERY := true
+# Standalone recovery partition (recovery_a / recovery_b = 100 MiB = 104857600 bytes)
+BOARD_USES_RECOVERY_AS_BOOT := false
+TARGET_NO_RECOVERY := false
 
 # Architecture (SM8250 / Kryo 585)
 TARGET_ARCH := arm64
@@ -49,13 +49,19 @@ BOARD_RAMDISK_OFFSET := 0x01000000
 BOARD_KERNEL_TAGS_OFFSET := 0x00000100
 BOARD_DTB_OFFSET := 0x01f00000
 BOARD_KERNEL_PAGESIZE := 4096
-BOARD_KERNEL_CMDLINE := console=ttyMSM0,115200n8 earlycon=msm_geni_serial,0xa90000 androidboot.hardware=qcom androidboot.console=ttyMSM0 androidboot.memcg=1 lpm_levels.sleep_disabled=1 video=vfb:640x400,bpp=32,memsize=3072000 msm_rtb.filter=0x237 service_locator.enable=1 androidboot.usbcontroller=a600000.dwc3 swiotlb=2048 loop.max_part=7 cgroup.memory=nokmem,nosocket reboot=panic_warm androidboot.selinux=permissive androidboot.init_fatal_reboot_target=recovery
+BOARD_KERNEL_CMDLINE := console=ttyMSM0,115200n8 earlycon=msm_geni_serial,0xa90000 androidboot.hardware=qcom androidboot.console=ttyMSM0 androidboot.memcg=1 lpm_levels.sleep_disabled=1 video=vfb:640x400,bpp=32,memsize=3072000 msm_rtb.filter=0x237 service_locator.enable=1 androidboot.usbcontroller=a600000.dwc3 swiotlb=2048 loop.max_part=7 cgroup.memory=nokmem,nosocket reboot=panic_warm buildvariant=user androidboot.selinux=permissive
 BOARD_KERNEL_IMAGE_NAME := Image
 
-# Prebuilt stock kernel + stock DTB (all 3 kona variants preserved)
+# Prebuilt stock kernel + stock recovery DTB / recovery_dtbo
+# Note: prebuilt binaries are NOT stored in git; extract them from stock recovery_a.img
+# using tools/extract_stock_recovery_parts.py into device/zte/p865a02/prebuilt/.
 TARGET_FORCE_PREBUILT_KERNEL := true
 TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/kernel
-TARGET_PREBUILT_DTB := $(DEVICE_PATH)/prebuilt/dtb.img
+# Standalone recovery uses stock recovery dtb (1,518,654 B, not boot_a's 1,519,350 B)
+# and stock recovery_dtbo (1,832,076 B, dtbo table from stock recovery_a / dtbo_a).
+TARGET_PREBUILT_DTB := $(DEVICE_PATH)/prebuilt/dtb_recovery.img
+BOARD_INCLUDE_RECOVERY_DTBO := true
+BOARD_PREBUILT_RECOVERY_DTBOIMAGE := $(DEVICE_PATH)/prebuilt/recovery_dtbo.img
 
 BOARD_MKBOOTIMG_ARGS += --base $(BOARD_KERNEL_BASE)
 BOARD_MKBOOTIMG_ARGS += --kernel_offset $(BOARD_KERNEL_OFFSET)
@@ -71,7 +77,7 @@ BOARD_MKBOOTIMG_ARGS += --os_version 10.0.0 --os_patch_level 2020-05
 # Partitions (boot_a = 100663296 bytes = 0x6000000)
 BOARD_FLASH_BLOCK_SIZE := 262144
 BOARD_BOOTIMAGE_PARTITION_SIZE := 100663296
-BOARD_RECOVERYIMAGE_PARTITION_SIZE := 100663296
+BOARD_RECOVERYIMAGE_PARTITION_SIZE := 104857600
 BOARD_DTBOIMG_PARTITION_SIZE := 25165824
 BOARD_HAS_LARGE_FILESYSTEM := true
 BOARD_SYSTEMIMAGE_PARTITION_TYPE := ext4
@@ -100,7 +106,7 @@ BOARD_HAS_NO_SELECT_BUTTON := true
 BOARD_SUPPRESS_SECURE_ERASE := true
 
 # vbmeta_a has disable-verity + disable-verification (flags=3), unlocked bootloader:
-# skip AVB signing so the output stays compact and can be fastboot boot/flash directly.
+# skip AVB signing so the output stays compact and can be fastboot flash directly.
 BOARD_AVB_ENABLE := false
 
 # Security patch / TWRP version hacks
